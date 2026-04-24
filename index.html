@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurePass - Imparable</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fira+Code:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="app-header">
+            <div class="badge">
+                <i class="fa-solid fa-lock"></i>
+                <span>SECUREPASS GENERATOR</span>
+            </div>
+            <h1>Mots de passe<br>imparables.</h1>
+            <p class="subtitle">// génération cryptographique sécurisée</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Top Section: Generated Password -->
+            <section class="card section-generated">
+                <div class="section-title">
+                    <span>MOT DE PASSE GÉNÉRÉ</span>
+                </div>
+                
+                <div class="password-box">
+                    <div class="password-display" id="password-display">
+                        <!-- Spans with classes for colors injected via JS -->
+                        En attente...
+                    </div>
+                    <div class="badge-strength" id="badge-strength">FAIBLE</div>
+                </div>
+
+                <div class="entropy-row">
+                    <span class="entropy-label">ENTROPIE</span>
+                    <div class="entropy-bar-container">
+                        <div class="entropy-bar" id="entropy-bar" style="width: 0%;"></div>
+                    </div>
+                    <span class="entropy-val" id="entropy-val">0 bits</span>
+                </div>
+
+                <div class="char-tags" id="char-tags">
+                    <span class="tag tag-upper">A-Z: 0</span>
+                    <span class="tag tag-lower">a-z: 0</span>
+                    <span class="tag tag-number">0-9: 0</span>
+                    <span class="tag tag-symbol">!@#: 0</span>
+                </div>
+
+                <div class="strength-meter-container">
+                    <div class="strength-label">
+                        <span>NIVEAU DE SÉCURITÉ</span>
+                        <span class="strength-text" id="strength-text">Faible</span>
+                    </div>
+                    <div class="strength-bars">
+                        <div class="bar" id="bar-1"></div>
+                        <div class="bar" id="bar-2"></div>
+                        <div class="bar" id="bar-3"></div>
+                        <div class="bar" id="bar-4"></div>
+                    </div>
+                </div>
+
+                <div class="main-actions">
+                    <button class="btn btn-primary" id="btn-generate">
+                        <i class="fa-solid fa-rotate"></i> Générer
+                    </button>
+                    <button class="btn btn-secondary" id="btn-copy">
+                        <i class="fa-regular fa-copy"></i> Copier
+                    </button>
+                    <button class="btn btn-tertiary" id="btn-save">
+                        <i class="fa-regular fa-bookmark"></i> Sauver
+                    </button>
+                </div>
+            </section>
+
+            <!-- Middle Section: Configuration -->
+            <section class="card section-config">
+                <div class="section-title">
+                    <span>CONFIGURATION</span>
+                </div>
+                
+                <div class="length-control">
+                    <div class="length-header">
+                        <span class="label">LONGUEUR</span>
+                        <span class="val"><span id="length-val">16</span> chars</span>
+                    </div>
+                    <input type="range" id="length-slider" min="4" max="64" value="16" class="slider">
+                </div>
+
+                <div class="presets">
+                    <span class="label">PRÉRÉGLAGES RAPIDES</span>
+                    <div class="presets-row">
+                        <button class="preset-btn" data-len="8">Simple • 8</button>
+                        <button class="preset-btn active" data-len="16">Standard • 16</button>
+                        <button class="preset-btn" data-len="24">Fort • 24</button>
+                        <button class="preset-btn" data-len="32">Maximum • 32</button>
+                        <button class="preset-btn" data-len="6">PIN • 6</button>
+                    </div>
+                </div>
+
+                <div class="options-grid">
+                    <!-- Uppercase -->
+                    <label class="toggle-card">
+                        <div class="toggle-info">
+                            <div class="icon bg-upper"><i class="fa-solid fa-font"></i></div>
+                            <div>
+                                <h4>Majuscules</h4>
+                                <span>A B C D E F</span>
+                            </div>
+                        </div>
+                        <div class="switch">
+                            <input type="checkbox" id="opt-uppercase" checked>
+                            <span class="slider-round"></span>
+                        </div>
+                    </label>
+                    <!-- Lowercase -->
+                    <label class="toggle-card">
+                        <div class="toggle-info">
+                            <div class="icon bg-lower"><i class="fa-solid fa-a"></i></div>
+                            <div>
+                                <h4>Minuscules</h4>
+                                <span>a b c d e f</span>
+                            </div>
+                        </div>
+                        <div class="switch">
+                            <input type="checkbox" id="opt-lowercase" checked>
+                            <span class="slider-round"></span>
+                        </div>
+                    </label>
+                    <!-- Numbers -->
+                    <label class="toggle-card">
+                        <div class="toggle-info">
+                            <div class="icon bg-number"><i class="fa-solid fa-1"></i></div>
+                            <div>
+                                <h4>Chiffres</h4>
+                                <span>0 1 2 3 4 5</span>
+                            </div>
+                        </div>
+                        <div class="switch">
+                            <input type="checkbox" id="opt-numbers" checked>
+                            <span class="slider-round"></span>
+                        </div>
+                    </label>
+                    <!-- Symbols -->
+                    <label class="toggle-card">
+                        <div class="toggle-info">
+                            <div class="icon bg-symbol"><i class="fa-solid fa-hashtag"></i></div>
+                            <div>
+                                <h4>Symboles</h4>
+                                <span>! @ # $ % ^</span>
+                            </div>
+                        </div>
+                        <div class="switch">
+                            <input type="checkbox" id="opt-symbols" checked>
+                            <span class="slider-round"></span>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="card section-stats">
+                <div class="stat-col">
+                    <div class="stat-val" id="stat-entropy">95</div>
+                    <div class="stat-label">BITS ENTROPIE</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-col">
+                    <div class="stat-val" id="stat-time"><i class="fa-solid fa-infinity"></i></div>
+                    <div class="stat-label">TEMPS CRACK</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-col">
+                    <div class="stat-val" id="stat-pool">62</div>
+                    <div class="stat-label">CHARS DISPONIBLES</div>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="card section-history">
+                <div class="history-header">
+                    <span>// HISTORIQUE</span>
+                    <button class="btn-clear-history" id="btn-clear-history">Effacer tout</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <div class="empty-history">Aucun mot de passe sauvegardé</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <div id="toast" class="toast">Copié !</div>
+    <script src="script.js"></script>
+</body>
+</html>
